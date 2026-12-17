@@ -96,26 +96,20 @@ h1{font-size:clamp(2.5rem,10vw,3.9rem);font-weight:900;line-height:.98;letter-sp
 .claim{background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;transition:border-color .3s}
 .claim.done{border-color:var(--teal)}
 .chead{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1.5px solid var(--line)}
-.claim.done .cnum{background:var(--teal);border-color:var(--teal);color:#0e2b27}
 .chead h3{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--soft)}
 .cbody{padding:16px 15px}
 .cq{font-size:1.1rem;font-weight:800;line-height:1.42;margin-bottom:13px}
-.cq .hl{color:var(--teal)}
-.verify{display:block;width:100%;background:var(--teal);color:#0e2b27;border:0;border-radius:10px;padding:14px;font-weight:900;font-size:.92rem;cursor:pointer}
-.ev{display:none}
-.claim.done .ev{display:block}
-.claim.done .verify{display:none}
-.claim.done .chead{cursor:pointer}
-.claim.done.collapsed .ev{display:none}
-.claim.done.collapsed{border-color:var(--line)}
-.claim.done.collapsed .cnum{background:var(--panel);border-color:var(--line);color:var(--soft)}
-.ev li{list-style:none;padding:8px 0 8px 26px;position:relative;font-size:.93rem;line-height:1.55;opacity:0;transform:translateX(-8px)}
-.ev li.in{opacity:1;transform:none;transition:all .35s ease}
+.ckrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:10px}
+.check{display:inline-flex;align-items:center;min-height:44px;background:var(--teal);color:#0e2b27;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:.92rem;cursor:pointer;text-decoration:none;font-family:inherit;max-width:100%}
+.check:active{transform:translateY(1px)}
+.claim.done .check{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.ev li{list-style:none;padding:6px 0 6px 26px;position:relative;font-size:.93rem;line-height:1.55}
 .ev li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
 .ev li b{font-weight:800}
 .ev li .o{color:var(--orange);font-weight:800}
-.stampwrap{height:44px;margin-top:8px;position:relative}
-.stamp{position:absolute;left:0;border:3px solid var(--teal);color:var(--teal);padding:5px 14px;border-radius:8px;font-weight:900;font-size:.76rem;letter-spacing:.17em;transform:rotate(-3deg) scale(0);opacity:0}
+.stampwrap{display:inline-block;height:40px;position:relative;min-width:132px}
+#bdetail{scroll-margin-top:16px}
+.stamp{position:absolute;left:0;top:6px;white-space:nowrap;border:3px solid var(--teal);color:var(--teal);padding:5px 14px;border-radius:8px;font-weight:900;font-size:.76rem;letter-spacing:.17em;transform:rotate(-3deg) scale(0);opacity:0}
 .stamp.slam{transform:rotate(-3deg) scale(1);opacity:1;animation:slam .38s cubic-bezier(.2,.9,.3,1.2) forwards}
 @keyframes slam{0%{transform:rotate(-3deg) scale(2.8);opacity:0}60%{transform:rotate(-3deg) scale(.95);opacity:1}100%{transform:rotate(-3deg) scale(1);opacity:1}}
 body.shake{animation:shk .18s linear}
@@ -237,7 +231,7 @@ footer .ship b{color:var(--teal)}
   #printres h2{font-size:11pt;border-bottom:1px solid #000}
   #printres li,#printres p,#printres .job i,#printres .pc{font-size:10pt}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.ev li{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
 
 body{opacity:0;transition:opacity .5s ease}
@@ -251,7 +245,7 @@ body.nudge #builds .btile:nth-child(3){animation-delay:.8s}
 body.nudge #builds .btile:nth-child(4){animation-delay:1.2s}
 body.nudge #builds .btile:nth-child(5){animation-delay:1.6s}
 body.nudge #builds .btile:nth-child(6){animation-delay:2s}
-body.nudged .verify,body.nudged .btile{animation:none!important}
+body.nudged .check,body.nudged .btile{animation:none!important}
 
 
 
@@ -373,7 +367,7 @@ body.nudged .tapchip::before{animation:none}
 #statdrawer .sd i{color:var(--orange);font-style:normal}
 
 
-button:focus-visible,[tabindex="0"]:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
 #ctally{display:inline-block}
 #ctally.pop{animation:ctpop .6s cubic-bezier(.2,1.8,.4,1)}
 @keyframes ctpop{0%{transform:scale(1)}35%{transform:scale(1.35);color:var(--teal)}100%{transform:scale(1)}}
@@ -520,7 +514,7 @@ window.__VERB=(function(){
     <div class="tcard-hint">flip the card for contact</div>
   </div>
   <div class="headline">Media producer and trainer who builds with AI.</div>
-  <div class="subline">I make media, teach people, and build working tools by directing AI.</div>
+  <div class="subline">I make media, teach people, and build working tools by directing AI. Every job I've had was in a field I had never worked in, and most ended with me training the new people.</div>
   <div class="hook rv">Everything on this page was made on a smartphone.<small>That covers 30+ working apps, a 16-chapter course and <button type="button" class="hookres" id="hookres">this résumé</button>.</small></div>
 </header>
 
@@ -528,8 +522,8 @@ window.__VERB=(function(){
 <p class="sdesc"><span class="tapchip" data-verb>tap</span> whatever catches your eye. Every demo runs live in this page.</p>
 <div id="builds"></div>
 
-<h2 class="sec">Five claims <span id="ctally"></span></h2>
-<p class="sdesc">Press Verify on any claim to see the proof.</p>
+<h2 class="sec">Three claims <span id="ctally"></span></h2>
+<p class="sdesc">Each one has proof you can open right now.</p>
 <div id="claims"></div>
 
 <h2 class="sec">More, if you want it</h2>
@@ -538,7 +532,7 @@ window.__VERB=(function(){
 <div id="modout"></div>
 
 <footer>
-  <div class="ship">built &amp; shipped by the candidate · <b>v3.42</b> · <span id="ftd">Dec 17 2026</span><br>this résumé ships updates. most don't.</div>
+  <div class="ship">built &amp; shipped by the candidate · <b>v3.43</b> · <span id="ftd">Dec 17 2026</span><br>this résumé ships updates. most don't.</div>
   <span id="egghot" role="button" tabindex="0" aria-label="A top hat"><svg viewBox="0 0 32 26" width="30" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19V6.5C9 4.6 12.1 3 16 3s7 1.6 7 3.5V19"/><path d="M9 14.5c2 1.2 12 1.2 14 0"/><ellipse cx="16" cy="20" rx="13" ry="3.2"/></svg></span>
 </footer>
 </div>
@@ -563,7 +557,7 @@ window.__VERB=(function(){
   <button id="eggclose" class="sq">Nice trick</button>
 </div></div>
 
-<span class="vb" id="vb">v3.42 · <span id="vbd">Dec 17</span></span>
+<span class="vb" id="vb">v3.43 · <span id="vbd">Dec 17</span></span>
 
 <div id="plainview">
   <div id="pvbar"><span class="t">Plain r&eacute;sum&eacute; for applications</span><button id="pvprint">Print / Save PDF</button><button id="pvclose">Close</button></div>
@@ -605,7 +599,7 @@ window.__VERB=(function(){
     <ul><li>Ran an arts program for about 200 people with developmental disabilities, teaching painting, sculpture, music, screenprinting and creative writing.</li></ul></div>
   <h2>Skills</h2>
   <p class="skcat"><b>Media:</b> video production and editing (CapCut, DaVinci Resolve), AI video and image generation, scriptwriting, interviewing, graphic design and brand (Canva), phone-first production.</p>
-  <p class="skcat"><b>Teaching:</b> course design, training videos and SOPs, simulations and decision scenarios, train-the-trainer.</p>
+  <p class="skcat"><b>Teaching:</b> course design, training videos and SOPs, simulations and decision scenarios, hands-on training, train-the-trainer.</p>
   <p class="skcat"><b>Building with AI:</b> AI-assisted development (Claude), prompt and workflow design, HTML/CSS/JS, PWAs, GitHub Pages, Firebase, WebGL, automated testing with AI agents.</p>
   <p class="skcat"><b>Web and channels:</b> WordPress and Divi, social media management, digital signage.</p>
   <h2>Education</h2>
@@ -646,7 +640,7 @@ function icon(id){return '<svg class="icn"><use href="#'+id+'"/></svg>';}
 /* badges */
 var BADGES=[
  {id:'maker',name:'Browsed the builds'},
- {id:'auditor',name:'Verified all 5'},
+ {id:'auditor',name:'Checked all 3'},
  {id:'historian',name:'Historian'},
  {id:'trad',name:'Traditionalist'},
  {id:'rabbit',name:'The Rabbit'}
@@ -1386,109 +1380,82 @@ BUILDS.forEach(function(b,i){
 
 var CLAIMS=[
  {
-  "tag": "Learner",
-  "q": "Every job I've had was in a field I had <span class='hl'>never worked in</span>.",
+  "tag": "Media",
+  "q": "Script, shoot, edit, publish: same set of hands.",
   "ev": [
-   "Arts programs for people with developmental disabilities, then sanitation, then water delivery, then healthcare media, then AI.",
-   "At each one I started by learning the job from the people who were already doing it.",
-   "It keeps ending with me doing the training: equipment operators, then drivers, and now a fabrication lab."
-  ]
+   "<b>Director of Communications &amp; Media Production</b> at a 10-location healthcare practice since December 2021. A department of one: video, web, social, print, brand and digital signage.",
+   "<span class=\"o\">Sole operator</span> of the company website and every social channel. I led the 2026 website relaunch.",
+   "On my own time I write, generate, edit and publish The Buchanans, an animated series, from my phone."
+  ],
+  "ck": "Watch The Keep trailer",
+  "href": "https://motbuchanan.com/thekeep/trailer.mp4"
  },
  {
-  "tag": "Storyteller",
-  "q": "I make complicated things <span class='hl'>easy to feel</span>.",
-  "ev": [
-   "At work that means training videos, SOPs and patient education for a 10-location healthcare practice.",
-   "All Thumbs explains how apps get built to people who have never written code, across 16 chapters.",
-   "LiftSafe turns forklift safety rules into a steering sim, a stability lab and decision scenarios."
-  ]
- },
- {
-  "tag": "Teacher",
-  "q": "I take people from \"never touched it\" to <span class='hl'>\"Look what I can do!\"</span>",
+  "tag": "Teaching",
+  "q": "I take people from \"never touched it\" to \"Look what I can do!\"",
   "ev": [
    "Ran an arts program for about <span class=\"o\">200 people</span> with developmental disabilities: painting, sculpture, music, screenprinting and creative writing.",
-   "Trained 12 to 15 new equipment operators at a sanitation company, then new drivers as a delivery department manager. These days I show people how to modify and finish custom medical devices.",
-   "Wrote and built All Thumbs, a 16-chapter course that teaches beginners to build working apps with AI."
-  ]
+   "Trained 12 to 15 new equipment operators at a sanitation company, then new drivers as a delivery department manager. These days I show people how to modify and finish custom medical devices."
+  ],
+  "ck": "Open the All Thumbs course",
+  "href": "https://motbuchanan.com/allthumbs/"
  },
  {
-  "tag": "Hands",
-  "q": "Script, shoot, interview, edit, publish: <span class='hl'>same set of hands</span>.",
-  "ev": [
-   "<b>Director of Communications &amp; Media Production</b> at a 10-location healthcare practice since December 2021.",
-   "A department of one: video, web, social, print, brand and digital signage.",
-   "<span class=\"o\">Sole operator</span> of the company website and every social channel. I led the 2026 website relaunch."
-  ]
- },
- {
-  "tag": "Builder",
-  "q": "I build working tools by <span class='hl'>directing AI</span>, mostly from a phone.",
+  "tag": "Building",
+  "q": "I build working tools by directing AI, mostly from a phone.",
   "ev": [
    "<b>30+ working apps</b> and a 16-chapter course since May 2026. Fine arts degree, no computer science degree.",
-   "A test agent I built tries to break every app before release, and scheduled AI tasks audit the whole site every month.",
+   "A test agent I built tries to break every app before release.",
    "At work: an inventory tracker that purchasing uses daily, a weather display on screens in all 10 offices, and a quality check system for the lab."
-  ]
+  ],
+  "ck": "Drive the LiftSafe demo",
+  "go": "LiftSafe"
  }
 ];
 var cw=document.getElementById('claims'),done=0;
-function tallyC(){document.getElementById('ctally').textContent='\u00b7 '+done+'/5 verified'+(done===5?' \u2713':'');}
+function tallyC(){var n=CLAIMS.length;document.getElementById('ctally').textContent='\u00b7 '+done+'/'+n+' checked'+(done===n?' \u2713':'');}
 tallyC();
+function openBuild(name){
+ var tiles=document.querySelectorAll('#builds .btile'),tile=null;
+ tiles.forEach(function(x){var b=x.querySelector('b');if(b&&b.textContent===name)tile=x;});
+ if(!tile)return;
+ if(!tile.classList.contains('open'))tile.click();
+ var db=document.querySelector('#bdetail button.demobtn[data-demo]'),slot=document.querySelector('#bdetail .demoslot');
+ if(db&&slot&&!slot.classList.contains('open'))db.click();
+ var tgt=document.getElementById('bdetail')||tile;
+ tgt.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
 CLAIMS.forEach(function(c,i){
  var d=document.createElement('div');d.className='claim rv';
+ var ck=c.href?'<a class="check sq" href="'+c.href+'" target="_blank" rel="noopener">'+c.ck+'</a>':'<button type="button" class="check sq">'+c.ck+'</button>';
  d.innerHTML='<div class="chead"><h3>'+c.tag+'</h3></div>'+
   '<div class="cbody"><div class="cq">'+c.q+'</div>'+
-  '<button class="verify sq">Verify</button>'+
-  '<div class="ev"><ul>'+c.ev.map(function(e){return '<li>'+e+'</li>';}).join('')+'</ul>'+
-  '<div class="stampwrap"><span class="stamp">\u2713 VERIFIED</span></div></div></div>';
+  '<div class="ev"><ul>'+c.ev.map(function(e){return '<li>'+e+'</li>';}).join('')+'</ul></div>'+
+  '<div class="ckrow">'+ck+'<span class="stampwrap"><span class="stamp">\u2713 CHECKED</span></span></div></div>';
  cw.appendChild(d);
  obs.observe(d);
- function slamStamp(d,withBurst){
+ function slamStamp(){
   var st=d.querySelector('.stamp');
-  // restart the stamp animation via the Web Animations API - no full-document reflow, no page flash
   st.classList.add('slam');
-  if(st.animate){
-   st.getAnimations&&st.getAnimations().forEach(function(a){a.cancel();});
+  if(st.animate&&!reduce){
    st.animate([
-    {transform:'rotate(-3deg) scale(2.8)',opacity:0,offset:0},
+    {transform:'rotate(-3deg) scale(2.4)',opacity:0,offset:0},
     {transform:'rotate(-3deg) scale(.95)',opacity:1,offset:.6},
     {transform:'rotate(-3deg) scale(1)',opacity:1,offset:1}
    ],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'forwards'});
-  }
-  if(withBurst&&!reduce){
-   var r=st.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,13);
+   var r=st.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,12);
   }
  }
- // reopening a verified claim replays the stamp only (no burst, no shake) so it stays light
- d.querySelector('.chead').addEventListener('click',function(){
-  if(!d.classList.contains('done'))return;
-  var collapsing=!d.classList.contains('collapsed');
-  d.classList.toggle('collapsed',collapsing);
-  if(!collapsing){
-   // open fresh: hide the old stamp immediately, re-stagger evidence, then slam the stamp in new
-   var st=d.querySelector('.stamp');
-   st.getAnimations&&st.getAnimations().forEach(function(a){a.cancel();});
-   st.classList.remove('slam');
-   var lis=d.querySelectorAll('.ev li');
-   lis.forEach(function(li,j){li.classList.remove('in');setTimeout(function(){li.classList.add('in');},reduce?0:j*120);});
-   setTimeout(function(){slamStamp(d,false);},reduce?0:lis.length*120+100);
-  }
- });
- d.querySelector('.verify').addEventListener('click',function(){
+ d.querySelector('.check').addEventListener('click',function(){
+  if(c.go)openBuild(c.go);
   if(d.classList.contains('done'))return;
   d.classList.add('done');
-  var lis=d.querySelectorAll('.ev li');
-  lis.forEach(function(li,j){setTimeout(function(){li.classList.add('in');},reduce?0:j*160);});
-  setTimeout(function(){
-   slamStamp(d,true);
-  },reduce?0:lis.length*160+120);
+  slamStamp();
   done++;tallyC();
   if(done===CLAIMS.length){
-   earn('auditor','Verified all 5');
+   earn('auditor','Checked all 3');
    var ct=document.getElementById('ctally');
-   if(ct){ct.classList.remove('pop');void ct.offsetWidth;ct.classList.add('pop');
-    var cr=ct.getBoundingClientRect();
-    [0,140,290].forEach(function(dl,k){setTimeout(function(){burst(cr.left+cr.width/2+(k-1)*46,cr.top+cr.height/2,16);},dl);});}
+   if(ct){ct.classList.remove('pop');void ct.offsetWidth;ct.classList.add('pop');}
   }
  });
 });
@@ -1757,7 +1724,7 @@ document.getElementById('egghot').addEventListener('click',function(){
 });
 document.getElementById('eggclose').addEventListener('click',function(){document.getElementById('egg').classList.remove('show');});
 document.getElementById('egg').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
-document.getElementById('vb').addEventListener('click',function(){var fd=document.getElementById('ftd');alert('Interactive r\u00e9sum\u00e9, v3.42 \u00b7 '+(fd?fd.textContent:'Dec 17 2026')+'\nBuilt by the candidate, on a phone. Ships updates.');});
+document.getElementById('vb').addEventListener('click',function(){var fd=document.getElementById('ftd');alert('Interactive r\u00e9sum\u00e9, v3.43 \u00b7 '+(fd?fd.textContent:'Dec 17 2026')+'\nBuilt by the candidate, on a phone. Ships updates.');});
 })();
 </script>
 <script>
@@ -1779,11 +1746,11 @@ document.getElementById('vb').addEventListener('click',function(){var fd=documen
  function stopNudge(){document.body.classList.remove('nudge');document.body.classList.add('nudged');}
  // start shortly after load so it begins once content is settled
  window.addEventListener('load',function(){setTimeout(startNudge,1200);});
- // stop on the first tap of any build tile or verify button
+ // stop on the first tap of any build tile or check button
  document.addEventListener('click',function(e){
-   if(e.target.closest && (e.target.closest('.btile')||e.target.closest('.verify'))){stopNudge();}
+   if(e.target.closest && (e.target.closest('.btile')||e.target.closest('.check'))){stopNudge();}
  },true);
- // also stop if they've clearly engaged (any claim verified / any tile opened) via a safety timer cap
+ // also stop if they've clearly engaged (any claim checked / any tile opened) via a safety timer cap
  setTimeout(function(){/* let it breathe up to ~40s then rest */stopNudge();},40000);
 })();
 </script>
