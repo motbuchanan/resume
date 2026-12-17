@@ -32,17 +32,14 @@ h1{font-size:clamp(2.5rem,10vw,3.9rem);font-weight:900;line-height:.98;letter-sp
 
 .tcardwrap{position:relative;width:min(100%,460px);margin:6px 0 10px}
 .tcardwrap::before{content:"";position:absolute;inset:-3px -3px -6px -3px;border-radius:16px;z-index:0;background:linear-gradient(135deg,transparent 55%,rgba(76,240,224,.30));filter:blur(9px);opacity:.55}
-.tcard{position:relative;z-index:1;width:100%;height:clamp(150px,42vw,168px);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1);cursor:pointer}
-.tcard.flipped{transform:rotateY(180deg)}
-.tface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--card));box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center;padding:16px 20px}
-.tback{transform:rotateY(180deg)}
+.tcard{position:relative;z-index:1;width:100%;height:clamp(150px,42vw,168px);cursor:pointer}
+.tface{position:absolute;inset:0;border-radius:15px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--card));box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center;padding:16px 20px}
+.tfront{transform:scaleX(1) skewY(0deg);opacity:1;transition:transform .3s cubic-bezier(.2,.8,.3,1) .24s,opacity 0s linear .24s}
+.tback{transform:scaleX(0) skewY(-5deg);opacity:0;pointer-events:none;transition:transform .24s cubic-bezier(.6,0,.9,.4),opacity 0s linear .24s}
+.tcard.flipped .tfront{transform:scaleX(0) skewY(5deg);opacity:0;pointer-events:none;transition:transform .24s cubic-bezier(.6,0,.9,.4),opacity 0s linear .24s}
+.tcard.flipped .tback{transform:scaleX(1) skewY(0deg);opacity:1;pointer-events:auto;transition:transform .3s cubic-bezier(.2,.8,.3,1) .24s,opacity 0s linear .24s}
 @media (prefers-reduced-motion:reduce){
-  .tcard{transition:none!important;transform:none!important}
-  .tface{backface-visibility:visible;-webkit-backface-visibility:visible}
-  .tback{transform:none;opacity:0}
-  .tfront{opacity:1}
-  .tcard.flipped .tback{opacity:1}
-  .tcard.flipped .tfront{opacity:0}
+  .tfront,.tback,.tcard.flipped .tfront,.tcard.flipped .tback{transform:none;transition:none}
 }
 .tsheen{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:15px}
 .tsheen::after{content:"";position:absolute;top:-60%;left:-40%;width:42%;height:220%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.14) 45%,rgba(76,240,224,.10) 55%,transparent);transform:rotate(8deg);animation:tsweep 5.2s ease-in-out infinite}
@@ -55,10 +52,11 @@ h1{font-size:clamp(2.5rem,10vw,3.9rem);font-weight:900;line-height:.98;letter-sp
 .tcard .wordmark .wm{width:min(66%,278px)}
 .tf-tag{color:var(--teal);font-family:var(--lab);font-size:11px;letter-spacing:.02em;margin-top:9px}
 .tback{justify-content:center}
-.tcgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.tcgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:9px 10px}
+.tcrow{min-width:0}
 .tcrow{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink)}
 .tcrow .lbl{color:var(--soft);opacity:.65;font-family:var(--lab);font-size:9px;}
-.tcrow .val{font-size:13px;line-height:1.2;word-break:break-word}
+.tcrow .val{font-size:clamp(11px,3.4vw,13px);line-height:1.2;white-space:nowrap}
 .tcrow:active .val{color:var(--teal)}
 .tb-cta{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:11px;border:1px solid rgba(245,152,71,.5);background:rgba(245,152,71,.10);color:var(--orange);font-weight:700;font-size:11px;padding:7px 12px;border-radius:8px;cursor:pointer;font-family:var(--lab)}
 .tcard-hint{color:var(--soft);opacity:.55;font-size:11px;margin-top:8px;font-family:var(--lab);letter-spacing:.04em}
@@ -540,7 +538,7 @@ window.__VERB=(function(){
 <div id="modout"></div>
 
 <footer>
-  <div class="ship">built &amp; shipped by the candidate · <b>v3.41</b> · <span id="ftd">Dec 17 2026</span><br>this résumé ships updates. most don't.</div>
+  <div class="ship">built &amp; shipped by the candidate · <b>v3.42</b> · <span id="ftd">Dec 17 2026</span><br>this résumé ships updates. most don't.</div>
   <span id="egghot" role="button" tabindex="0" aria-label="A top hat"><svg viewBox="0 0 32 26" width="30" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19V6.5C9 4.6 12.1 3 16 3s7 1.6 7 3.5V19"/><path d="M9 14.5c2 1.2 12 1.2 14 0"/><ellipse cx="16" cy="20" rx="13" ry="3.2"/></svg></span>
 </footer>
 </div>
@@ -565,7 +563,7 @@ window.__VERB=(function(){
   <button id="eggclose" class="sq">Nice trick</button>
 </div></div>
 
-<span class="vb" id="vb">v3.41 · <span id="vbd">Dec 17</span></span>
+<span class="vb" id="vb">v3.42 · <span id="vbd">Dec 17</span></span>
 
 <div id="plainview">
   <div id="pvbar"><span class="t">Plain r&eacute;sum&eacute; for applications</span><button id="pvprint">Print / Save PDF</button><button id="pvclose">Close</button></div>
@@ -1745,7 +1743,7 @@ MODS.forEach(function(mo){
  mbtns.appendChild(b);
 });
 
-var _tc=document.getElementById('tcard');if(_tc){var _tflip=function(){_tc.classList.toggle('flipped');};_tc.addEventListener('click',function(e){if(e.target.closest('[data-nf]'))return;_tflip();});_tc.addEventListener('keydown',function(e){if(e.target!==_tc)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();_tflip();}});var _cr=document.getElementById('cardres');if(_cr)_cr.addEventListener('click',function(e){e.preventDefault();var p=document.getElementById('pdfbtn');if(p)p.click();});}
+var _tc=document.getElementById('tcard');if(_tc){var _th=document.querySelector('.tcard-hint');var _tflip=function(){var on=_tc.classList.toggle('flipped');if(_th)_th.textContent=on?'flip the card back':'flip the card for contact';_tc.setAttribute('aria-label',on?'Contact card. Activate to flip back.':'Title card. Activate to flip to contact and r\u00e9sum\u00e9.');};_tc.addEventListener('click',function(e){if(e.target.closest('[data-nf]'))return;_tflip();});_tc.addEventListener('keydown',function(e){if(e.target!==_tc)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();_tflip();}});var _cr=document.getElementById('cardres');if(_cr)_cr.addEventListener('click',function(e){e.preventDefault();var p=document.getElementById('pdfbtn');if(p)p.click();});}
 var _hr=document.getElementById('hookres');if(_hr){_hr.addEventListener('click',function(){var p=document.getElementById('pdfbtn');if(p)p.click();});}
 document.getElementById('pdfbtn').addEventListener('click',function(){
  earn('trad','Traditionalist');
@@ -1759,7 +1757,7 @@ document.getElementById('egghot').addEventListener('click',function(){
 });
 document.getElementById('eggclose').addEventListener('click',function(){document.getElementById('egg').classList.remove('show');});
 document.getElementById('egg').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
-document.getElementById('vb').addEventListener('click',function(){var fd=document.getElementById('ftd');alert('Interactive r\u00e9sum\u00e9, v3.41 \u00b7 '+(fd?fd.textContent:'Dec 17 2026')+'\nBuilt by the candidate, on a phone. Ships updates.');});
+document.getElementById('vb').addEventListener('click',function(){var fd=document.getElementById('ftd');alert('Interactive r\u00e9sum\u00e9, v3.42 \u00b7 '+(fd?fd.textContent:'Dec 17 2026')+'\nBuilt by the candidate, on a phone. Ships updates.');});
 })();
 </script>
 <script>
